@@ -1,0 +1,39 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import Lenis from "lenis";
+import { getGsap } from "@/lib/gsap";
+import { useReducedMotion } from "@/lib/hooks";
+import { CursorProvider } from "@/components/cursor/cursor-context";
+
+export function Providers({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+
+    const { gsap, ScrollTrigger } = getGsap();
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, [reduced]);
+
+  return <CursorProvider>{children}</CursorProvider>;
+}
