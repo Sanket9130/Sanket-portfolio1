@@ -88,22 +88,33 @@ export function Contact() {
           </p>
 
           {PROFILE.contact.email ? (
-            <Magnetic strength={0.2}>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
+            <div className="flex flex-col items-start gap-4">
+              <Magnetic strength={0.2} className="w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-cursor="link"
+                  data-cursor-label={copied ? "COPIED ✓" : "COPY"}
+                  className="group flex w-full flex-wrap items-center justify-between gap-4 border border-bone/30 bg-carbon px-4 py-4 text-left transition-colors hover:border-signal hover:bg-signal sm:inline-flex sm:w-auto sm:px-6"
+                >
+                  <span className="break-all font-display text-2xl font-extrabold tracking-tight text-bone uppercase sm:text-4xl lg:text-5xl">
+                    {PROFILE.contact.email}
+                  </span>
+                  <span className="type-mono shrink-0 text-bone">
+                    {copied ? "COPIED ✓" : "COPY"}
+                  </span>
+                </button>
+              </Magnetic>
+
+              <a
+                href={`mailto:${PROFILE.contact.email}`}
                 data-cursor="link"
-                data-cursor-label={copied ? "COPIED ✓" : "COPY"}
-                className="group inline-flex items-center gap-4 border border-bone/30 bg-carbon px-6 py-4 text-left transition-colors hover:border-signal hover:bg-signal"
+                data-cursor-label="MAIL ↗"
+                className="type-mono border-b border-line pb-0.5 text-ash transition-colors hover:border-signal hover:text-signal-hi"
               >
-                <span className="font-display text-3xl font-extrabold tracking-tight text-bone uppercase sm:text-5xl">
-                  {PROFILE.contact.email}
-                </span>
-                <span className="type-mono text-bone">
-                  {copied ? "COPIED ✓" : "COPY"}
-                </span>
-              </button>
-            </Magnetic>
+                OPEN IN MAIL APP (MAILTO) ↗
+              </a>
+            </div>
           ) : (
             <div className="relative border border-bone/25 bg-carbon p-6">
               <span

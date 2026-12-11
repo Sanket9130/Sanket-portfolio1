@@ -1,7 +1,7 @@
 export interface SkillCategory {
   id: string;
   label: string;
-  /** Strictly verified technologies supplied by Sanket Popat Shelke. */
+  /** Strictly verified technologies supplied by Sanket Shelke. */
   items: string[];
   relatedProjectSlugs: string[];
 }

@@ -20,7 +20,7 @@ export const SECTIONS: SectionMeta[] = [
 export const PROFILE = {
   firstName: "Sanket",
   lastName: "Shelke",
-  fullName: "Sanket Popat Shelke",
+  fullName: "Sanket Shelke",
   displayName: "Sanket Shelke",
   monogram: "S",
   roles: [
@@ -50,20 +50,20 @@ export const PROFILE = {
   portraits: {
     hero: {
       src: "/images/portrait-hero.jpg",
-      alt: "Sanket Popat Shelke — low-key studio portrait",
+      alt: "Sanket Shelke — low-key studio portrait",
       width: 1122,
       height: 1496,
     },
     about: {
       src: "/images/portrait-about.jpg",
-      alt: "Sanket Popat Shelke — monochrome editorial portrait",
+      alt: "Sanket Shelke — monochrome editorial portrait",
       width: 738,
       height: 982,
     },
   },
   /** Only verified contact details. Unsupplied fields stay null so nothing is invented. */
   contact: {
-    email: null as string | null,
+    email: "sanketshelke9130@gmail.com" as string | null,
     phone: null as string | null,
     location: "Pune, Maharashtra, India",
     linkedin: "https://www.linkedin.com/in/sanket-shelke1513/",
